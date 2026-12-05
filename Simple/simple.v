@@ -1,11 +1,12 @@
+// Treat Undeclared Names As Errors Instead Of Creating New Wires
+`default_nettype none
+
 // Top
 module top
 (
-    input wire btn1,
-    input wire btn2,
-    input wire clk,
-    output wire led1,
-    output wire led2
+    input wire [1:0] button,
+    input wire clock,
+    output wire [1:0] led
 );
 
 // Clock Ticks 27,000,000 Times Per Second (27 MHz)
@@ -16,7 +17,7 @@ reg[24:0] ticks = 0; // 25 Bits Needed To Hold 27,000,000
 reg on = 0;
 
 // Rule
-always @(posedge clk) begin // Always At The Positive Edge
+always @(posedge clock) begin // Always At The Positive Edge
     if (ticks == ONE_SECOND - 1) begin
         ticks <= 0;
         on <= ~on;
@@ -26,7 +27,7 @@ always @(posedge clk) begin // Always At The Positive Edge
 end
 
 // LED Is Active Low
-assign led1 = ~(btn1 & btn2);
-assign led2 = ~on;
+assign led[0] = ~(button[0] & button[1]);
+assign led[1] = ~on;
 
 endmodule

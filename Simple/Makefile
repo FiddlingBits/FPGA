@@ -1,4 +1,4 @@
-export PATH := $(abspath ../oss-cad-suite/bin):$(PATH)
+export PATH := $(abspath ../Tools/oss-cad-suite/bin):$(PATH)
 
 build:
 	mkdir -p Build
